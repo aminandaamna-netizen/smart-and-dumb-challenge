@@ -3,135 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart or Dumb? 🧠</title>
+<meta name="theme-color" content="#f5efff">
+<title>Smart or Dumb? 🧠 | Rizz &amp; Aura Check</title>
 <style>
+:root {
+  color-scheme: light;
+  --ink: #302541;
+  --muted: #766b84;
+  --purple: #7652c8;
+  --purple-dark: #6140ad;
+  --lavender: #eee5ff;
+  --line: #e8def5;
+  --surface: rgba(255, 255, 255, 0.88);
+  --shadow: 0 28px 80px rgba(80, 52, 126, 0.16);
+}
+
 * { box-sizing: border-box; }
+
 body {
-  margin: 0;
+  position: relative;
+  display: grid;
   min-height: 100vh;
-  background: linear-gradient(135deg, #15152e, #31205a);
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  min-height: 100svh;
+  place-items: center;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 32px 18px;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(216, 197, 255, 0.72), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(255, 212, 235, 0.64), transparent 32%),
+    linear-gradient(145deg, #f8f4ff 0%, #f1eaff 50%, #fbf3ff 100%);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: -1;
+  width: 250px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+body::before { top: -110px; right: 8%; }
+body::after { bottom: -150px; left: 5%; width: 330px; }
+
+button { font: inherit; }
+
 .card {
-  background: #202040;
-  padding: 35px;
-  border-radius: 25px;
-  max-width: 600px;
-  width: 100%;
+  width: min(100%, 620px);
+  padding: clamp(24px, 6vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
   text-align: center;
-  box-shadow: 0 15px 50px #0008;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
 }
-h1 { color: #66ffdd; font-size: 36px; }
-button {
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #e8dcff;
+  border-radius: 13px;
+  background: #f3edff;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--purple);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 14px;
+  font-size: clamp(2.35rem, 8vw, 3.75rem);
+  font-weight: 850;
+  letter-spacing: -0.07em;
+  line-height: 0.99;
+}
+
+h1 span {
+  display: block;
+  color: var(--purple);
+}
+
+.intro {
+  max-width: 410px;
+  margin: 0 auto 24px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 28px;
+}
+
+.chip {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  color: #655579;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.button {
   display: block;
   width: 100%;
-  background: #8257ff;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 12px;
-  font-size: 17px;
+  min-height: 56px;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(115deg, #7956cf, #9868dc);
+  box-shadow: 0 10px 24px rgba(118, 82, 200, 0.22);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
   cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
-button:hover { background: #a17aff; }
-button:disabled { cursor: default; }
-.correct { background: #15805a !important; }
-.wrong { background: #b73555 !important; }
-.hidden { display: none; }
-#timer { color: #ffdd77; font-size: 20px; }
-#feedback { min-height: 25px; }
-small { color: #bbb; }
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(115deg, #6845bd, #8858d0);
+  box-shadow: 0 14px 28px rgba(118, 82, 200, 0.3);
+}
+
+.button:focus-visible,
+.answer-button:focus-visible {
+  outline: 3px solid #be9bff;
+  outline-offset: 3px;
+}
+
+.fine-print {
+  margin: 19px 0 0;
+  color: #897e95;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.progress-track {
+  height: 8px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #eee8f5;
+}
+
+.progress-fill {
+  width: 10%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a27ce5, #7652c8);
+  transition: width 240ms ease;
+}
+
+#timer {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #eadffc;
+  border-radius: 999px;
+  background: #f5efff;
+  color: #6546a2;
+  font-variant-numeric: tabular-nums;
+}
+
+#question {
+  margin: 0 auto 24px;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+#answers {
+  display: grid;
+  gap: 11px;
+}
+
+.answer-button {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #41354f;
+  font-size: 0.98rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.answer-button::before {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: #f1eaff;
+  color: var(--purple);
+  content: counter(answer, upper-alpha);
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+#answers { counter-reset: answer; }
+.answer-button { counter-increment: answer; }
+
+.answer-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #bba2e5;
+  background: #fbf9ff;
+}
+
+.answer-button:disabled { cursor: default; }
+
+.answer-button.correct {
+  border-color: #75c4a0;
+  background: #e9f8f0;
+  color: #245c43;
+}
+
+.answer-button.correct::before {
+  background: #d3f0e0;
+  color: #1d7149;
+}
+
+.answer-button.wrong {
+  border-color: #e6a3b1;
+  background: #fff0f2;
+  color: #8a394c;
+}
+
+.answer-button.wrong::before {
+  background: #ffdee5;
+  color: #a43e58;
+}
+
+#feedback {
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  margin: 17px 0 11px;
+  border-radius: 14px;
+  color: #655579;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+#feedback:empty { min-height: 0; margin: 0; }
+#feedback.correct-feedback { background: #eaf8f0; color: #245c43; }
+#feedback.wrong-feedback { background: #fff0f2; color: #8a394c; }
+#next { margin-top: 8px; }
+
+.result-icon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  margin: 0 auto 22px;
+  border: 1px solid #eadffc;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #f6f0ff, #fff0fa);
+  font-size: 2.2rem;
+}
+
+#rank {
+  margin-bottom: 12px;
+  color: var(--purple);
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+}
+
+#score {
+  display: inline-flex;
+  margin: 4px 0 15px;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f7f2ff;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+#message {
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+  body { padding: 18px 12px; }
+  .card { border-radius: 26px; }
+  .brand { margin-bottom: 26px; }
+  .game-meta { margin-bottom: 17px; }
+  .progress-track { margin-bottom: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 </style>
 </head>
 <body>
-<div class="card">
-<section id="home">
-  <h1>🧠 SMART OR DUMB?</h1>
-  <p>10 tricky questions. Can you beat the challenge?</p>
-  <p>⏱️ 15 seconds per question!</p>
-  <button onclick="startGame()">LET'S PLAY 🚀</button>
-  <p><small>Just for fun! This is not a real IQ test.</small></p>
-</section>
-<section id="game" class="hidden">
-  <p id="progress"></p>
-  <p id="timer"></p>
-  <h2 id="question"></h2>
-  <div id="answers"></div>
-  <p id="feedback"></p>
-  <button id="next" class="hidden" onclick="nextQuestion()">
-    NEXT ➡️
-  </button>
-</section>
-<section id="result" class="hidden">
-  <h1 id="rank"></h1>
-  <h2 id="score"></h2>
-  <p id="message"></p>
-  <p><small>Your score is just for fun, not a measure of intelligence.</small></p>
-  <button onclick="startGame()">PLAY AGAIN 🔄</button>
-</section>
-</div>
+<main class="card">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">🧠</span> Smart or Dumb?</div>
+  <section id="home" aria-labelledby="home-title">
+    <p class="eyebrow">The ultimate vibe check</p>
+    <h1 id="home-title">Rizz level?<span>Let’s find out.</span></h1>
+    <p class="intro">Ten quick questions on rizz, aura, and surviving the “wastekenahuyaa bhaiyaaa” moments.</p>
+    <div class="chips" aria-label="Quiz details">
+      <span class="chip">✨ 10 questions</span>
+      <span class="chip">⏱️ 15 sec each</span>
+      <span class="chip">🪻 Pure vibes</span>
+    </div>
+    <button class="button" onclick="startGame()">Run the vibe check <span aria-hidden="true">→</span></button>
+    <p class="fine-print">Just for fun — this is not a real IQ test or rizz certification.</p>
+  </section>
+
+  <section id="game" class="hidden" aria-label="Quiz">
+    <div class="game-meta">
+      <span id="progress"></span>
+      <span id="timer" role="timer" aria-live="off"></span>
+    </div>
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Quiz progress"
+      aria-valuemin="0"
+      aria-valuemax="10"
+      aria-valuenow="0"
+    >
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="answers"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="next" class="button hidden" onclick="nextQuestion()">NEXT QUESTION <span aria-hidden="true">→</span></button>
+  </section>
+
+  <section id="result" class="hidden" aria-labelledby="rank">
+    <div class="result-icon" aria-hidden="true">🪻</div>
+    <p class="eyebrow">Vibe check complete</p>
+    <h1 id="rank" tabindex="-1"></h1>
+    <h2 id="score"></h2>
+    <p id="message"></p>
+    <button class="button" onclick="startGame()">Run it back <span aria-hidden="true">↻</span></button>
+    <p class="fine-print">Your score is just for fun, not a measure of intelligence.</p>
+  </section>
+</main>
 <script>
 const questions = [
   {
-    q: "What gets wetter the more it dries?",
-    a: ["A towel", "A sponge", "The sun", "A cloud"],
+    q: "Quick vibe check: “rizz” is short for what?",
+    a: ["Charisma", "A rare type of shoe", "A dance from 2009", "A new phone brand"],
     correct: 0
   },
   {
-    q: "What comes next? 2, 4, 8, 16, ...",
-    a: ["18", "24", "32", "30"],
-    correct: 2
-  },
-  {
-    q: "You have 3 apples and take away 2. How many do you have?",
-    a: ["1", "2", "3", "5"],
-    correct: 1
-  },
-  {
-    q: "What has keys but cannot open locks?",
-    a: ["A map", "A piano", "A shoe", "A clock"],
-    correct: 1
-  },
-  {
-    q: "Which is heavier?",
-    a: [
-      "1 kg of feathers",
-      "1 kg of bricks",
-      "Both weigh the same",
-      "Impossible to know"
-    ],
-    correct: 2
-  },
-  {
-    q: "What appears once in minute and twice in moment?",
-    a: ["Time", "Letter M", "A second", "The moon"],
-    correct: 1
-  },
-  {
-    q: "Rearrange LISTEN to make another word.",
-    a: ["SILENT", "STONE", "LINE", "LITTLE"],
+    q: "Which move is actual good rizz?",
+    a: ["Listen and be respectful", "Talk over everyone", "Use a copy-paste line on repeat", "Call yourself a walking green flag"],
     correct: 0
   },
   {
-    q: "What is 9 + 6 ÷ 3?",
-    a: ["5", "11", "15", "9"],
+    q: "You miss the bus and go “wastekenahuyaa bhaiyaaa.” What just happened?",
+    a: ["A playful reaction to a tiny L", "You unlocked teleportation", "The bus owes you aura", "You invented a new sport"],
+    correct: 0
+  },
+  {
+    q: "You start with 12 aura points and lose 3 for each of 2 cringe flexes. How many are left?",
+    a: ["3", "6", "9", "12"],
     correct: 1
   },
   {
-    q: "A farmer has 17 sheep. All but 9 run away. How many remain?",
-    a: ["8", "9", "17", "0"],
+    q: "You and a friend share an idea. What’s the most aura-coded move?",
+    a: ["Make sure everyone gets fair credit", "Start a 40-post subtweet", "Say the idea was mid", "Claim you planned it all"],
+    correct: 0
+  },
+  {
+    q: "Rizz + respect − pressure = ?",
+    a: ["A good conversation", "A guaranteed date", "Infinite aura points", "A very awkward group chat"],
+    correct: 0
+  },
+  {
+    q: "What’s the biggest green flag in a conversation?",
+    a: ["They listen and remember what you said", "They only talk about themselves", "They rate everyone out of ten", "They say “trust me” every minute"],
+    correct: 0
+  },
+  {
+    q: "Three friends each give you 2 aura points, then you lose 1 for tripping. What’s the total?",
+    a: ["3", "5", "6", "7"],
     correct: 1
   },
   {
-    q: "Which month has 28 days?",
-    a: ["February", "June", "December", "All of them"],
-    correct: 3
+    q: "You forget someone’s name mid-chat. What’s the smoothest recovery?",
+    a: ["Be real and ask them again", "Call them “bestie” forever", "Pretend you got a phone call", "Guess a random name confidently"],
+    correct: 0
+  },
+  {
+    q: "What boosts your aura more than trying to look cool?",
+    a: ["Being kind when nobody’s keeping score", "Posting every good deed", "Saying “I’m him” out loud", "Making every story about yourself"],
+    correct: 0
   }
 ];
 let current = 0;
@@ -157,23 +491,30 @@ function loadQuestion() {
   time = 15;
   const q = questions[current];
   document.getElementById("progress").textContent =
-    `Question ${current + 1} of ${questions.length} | Score: ${points}`;
-  document.getElementById("timer").textContent = "⏱️ 15 seconds";
+    `QUESTION ${current + 1} / ${questions.length} · SCORE ${points}`;
+  document.getElementById("timer").textContent = `⏱️ ${time}s`;
+  const progress = document.querySelector('[role="progressbar"]');
+  progress.setAttribute("aria-valuenow", current);
+  document.getElementById("progress-fill").style.width =
+    `${(current / questions.length) * 100}%`;
   document.getElementById("question").textContent = q.q;
-  document.getElementById("feedback").textContent = "";
+  document.getElementById("question").focus();
+  const feedback = document.getElementById("feedback");
+  feedback.textContent = "";
+  feedback.className = "";
   document.getElementById("next").classList.add("hidden");
   const box = document.getElementById("answers");
   box.innerHTML = "";
   q.a.forEach((answer, index) => {
     const btn = document.createElement("button");
+    btn.className = "answer-button";
     btn.textContent = answer;
     btn.onclick = () => checkAnswer(index);
     box.appendChild(btn);
   });
   timer = setInterval(() => {
     time--;
-    document.getElementById("timer").textContent =
-      `⏱️ ${time} seconds`;
+    document.getElementById("timer").textContent = `⏱️ ${time}s`;
     if (time <= 0) {
       checkAnswer(-1);
     }
@@ -191,12 +532,16 @@ function checkAnswer(choice) {
     if (index === correct) btn.classList.add("correct");
     else if (index === choice) btn.classList.add("wrong");
   });
-  document.getElementById("feedback").textContent =
-    choice === correct ? "✅ CORRECT!" :
-    choice === -1 ? "⏰ TIME'S UP!" : "❌ WRONG ANSWER!";
+  const feedback = document.getElementById("feedback");
+  feedback.textContent =
+    choice === correct ? "✨ Correct — immaculate vibes!" :
+    choice === -1 ? "⏰ Time’s up — the aura clock got you!" : "💜 Not quite — the right answer is glowing.";
+  feedback.classList.add(choice === correct ? "correct-feedback" : "wrong-feedback");
   const next = document.getElementById("next");
-  next.textContent =
-    current === questions.length - 1 ? "SEE RESULTS 🏆" : "NEXT ➡️";
+  next.innerHTML =
+    current === questions.length - 1
+      ? 'SEE YOUR RESULTS <span aria-hidden="true">✦</span>'
+      : 'NEXT QUESTION <span aria-hidden="true">→</span>';
   next.classList.remove("hidden");
 }
 function nextQuestion() {
@@ -214,22 +559,24 @@ function showResults() {
   let rank;
   let message;
   if (points <= 5) {
-    rank = "📚 DUMB? NEED TO LEARN!";
-    message = "Practice more and try again!";
+    rank = "AURA IN PROGRESS";
+    message = "Every icon has a loading screen. Run it back when you’re ready.";
   } else if (points === 6) {
-    rank = "🧩 CURIOUS THINKER!";
-    message = "Nice effort! Keep learning!";
+    rank = "VIBE CHECK PASSED";
+    message = "Solid instincts. Keep the energy kind.";
   } else if (points <= 8) {
-    rank = "🚀 BRAIN BOOSTER!";
-    message = "Great job!";
+    rank = "CERTIFIED RIZZ SCHOLAR";
+    message = "The aura is audibly aura-ing.";
   } else {
-    rank = "👑 PUZZLE LEGEND!";
-    message = "INCREDIBLE! You crushed it!";
+    rank = "MAIN CHARACTER ENERGY";
+    message = "Max aura. Zero cringe. (Mostly.)";
   }
   document.getElementById("rank").textContent = rank;
-  document.getElementById("score").textContent =
-    `Your Score: ${points}/10`;
+  document.getElementById("score").textContent = `Your Score: ${points}/10`;
   document.getElementById("message").textContent = message;
+  document.getElementById("rank").focus();
+  document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", questions.length);
+  document.getElementById("progress-fill").style.width = "100%";
 }
 </script>
 </body>
