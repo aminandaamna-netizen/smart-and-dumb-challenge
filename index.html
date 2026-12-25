@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart or Dumb? 🧠</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #15152e, #31205a);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.card {
+  background: #202040;
+  padding: 35px;
+  border-radius: 25px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 15px 50px #0008;
+}
+h1 { color: #66ffdd; font-size: 36px; }
+button {
+  display: block;
+  width: 100%;
+  background: #8257ff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover { background: #a17aff; }
+button:disabled { cursor: default; }
+.correct { background: #15805a !important; }
+.wrong { background: #b73555 !important; }
+.hidden { display: none; }
+#timer { color: #ffdd77; font-size: 20px; }
+#feedback { min-height: 25px; }
+small { color: #bbb; }
+</style>
+</head>
+<body>
+<div class="card">
+<section id="home">
+  <h1>🧠 SMART OR DUMB?</h1>
+  <p>10 tricky questions. Can you beat the challenge?</p>
+  <p>⏱️ 15 seconds per question!</p>
+  <button onclick="startGame()">LET'S PLAY 🚀</button>
+  <p><small>Just for fun! This is not a real IQ test.</small></p>
+</section>
+<section id="game" class="hidden">
+  <p id="progress"></p>
+  <p id="timer"></p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button id="next" class="hidden" onclick="nextQuestion()">
+    NEXT ➡️
+  </button>
+</section>
+<section id="result" class="hidden">
+  <h1 id="rank"></h1>
+  <h2 id="score"></h2>
+  <p id="message"></p>
+  <p><small>Your score is just for fun, not a measure of intelligence.</small></p>
+  <button onclick="startGame()">PLAY AGAIN 🔄</button>
+</section>
+</div>
+<script>
+const questions = [
+  {
+    q: "What gets wetter the more it dries?",
+    a: ["A towel", "A sponge", "The sun", "A cloud"],
+    correct: 0
+  },
+  {
+    q: "What comes next? 2, 4, 8, 16, ...",
+    a: ["18", "24", "32", "30"],
+    correct: 2
+  },
+  {
+    q: "You have 3 apples and take away 2. How many do you have?",
+    a: ["1", "2", "3", "5"],
+    correct: 1
+  },
+  {
+    q: "What has keys but cannot open locks?",
+    a: ["A map", "A piano", "A shoe", "A clock"],
+    correct: 1
+  },
+  {
+    q: "Which is heavier?",
+    a: [
+      "1 kg of feathers",
+      "1 kg of bricks",
+      "Both weigh the same",
+      "Impossible to know"
+    ],
+    correct: 2
+  },
+  {
+    q: "What appears once in minute and twice in moment?",
+    a: ["Time", "Letter M", "A second", "The moon"],
+    correct: 1
+  },
+  {
+    q: "Rearrange LISTEN to make another word.",
+    a: ["SILENT", "STONE", "LINE", "LITTLE"],
+    correct: 0
+  },
+  {
+    q: "What is 9 + 6 ÷ 3?",
+    a: ["5", "11", "15", "9"],
+    correct: 1
+  },
+  {
+    q: "A farmer has 17 sheep. All but 9 run away. How many remain?",
+    a: ["8", "9", "17", "0"],
+    correct: 1
+  },
+  {
+    q: "Which month has 28 days?",
+    a: ["February", "June", "December", "All of them"],
+    correct: 3
+  }
+];
+let current = 0;
+let points = 0;
+let time = 15;
+let timer;
+let answered = false;
+function showPage(page) {
+  ["home", "game", "result"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== page);
+  });
+}
+function startGame() {
+  clearInterval(timer);
+  current = 0;
+  points = 0;
+  showPage("game");
+  loadQuestion();
+}
+function loadQuestion() {
+  clearInterval(timer);
+  answered = false;
+  time = 15;
+  const q = questions[current];
+  document.getElementById("progress").textContent =
+    `Question ${current + 1} of ${questions.length} | Score: ${points}`;
+  document.getElementById("timer").textContent = "⏱️ 15 seconds";
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").classList.add("hidden");
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+  q.a.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.onclick = () => checkAnswer(index);
+    box.appendChild(btn);
+  });
+  timer = setInterval(() => {
+    time--;
+    document.getElementById("timer").textContent =
+      `⏱️ ${time} seconds`;
+    if (time <= 0) {
+      checkAnswer(-1);
+    }
+  }, 1000);
+}
+function checkAnswer(choice) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timer);
+  const correct = questions[current].correct;
+  const buttons = document.querySelectorAll("#answers button");
+  if (choice === correct) points++;
+  buttons.forEach((btn, index) => {
+    btn.disabled = true;
+    if (index === correct) btn.classList.add("correct");
+    else if (index === choice) btn.classList.add("wrong");
+  });
+  document.getElementById("feedback").textContent =
+    choice === correct ? "✅ CORRECT!" :
+    choice === -1 ? "⏰ TIME'S UP!" : "❌ WRONG ANSWER!";
+  const next = document.getElementById("next");
+  next.textContent =
+    current === questions.length - 1 ? "SEE RESULTS 🏆" : "NEXT ➡️";
+  next.classList.remove("hidden");
+}
+function nextQuestion() {
+  if (!answered) return;
+  current++;
+  if (current >= questions.length) {
+    showResults();
+  } else {
+    loadQuestion();
+  }
+}
+function showResults() {
+  clearInterval(timer);
+  showPage("result");
+  let rank;
+  let message;
+  if (points <= 5) {
+    rank = "📚 DUMB? NEED TO LEARN!";
+    message = "Practice more and try again!";
+  } else if (points === 6) {
+    rank = "🧩 CURIOUS THINKER!";
+    message = "Nice effort! Keep learning!";
+  } else if (points <= 8) {
+    rank = "🚀 BRAIN BOOSTER!";
+    message = "Great job!";
+  } else {
+    rank = "👑 PUZZLE LEGEND!";
+    message = "INCREDIBLE! You crushed it!";
+  }
+  document.getElementById("rank").textContent = rank;
+  document.getElementById("score").textContent =
+    `Your Score: ${points}/10`;
+  document.getElementById("message").textContent = message;
+}
+</script>
+</body>
+</html>
